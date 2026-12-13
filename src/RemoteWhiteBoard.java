@@ -1,8 +1,6 @@
 /*
  * Server-side RMI implementation that manages connected clients, the draw command history and broadcasts whiteboard and chat updates.
  *
- * Author: ChengYuan Wu
- * Student ID: 1733129
  */
 import java.rmi.RemoteException ;
 import java.rmi.server.UnicastRemoteObject ;
@@ -16,6 +14,8 @@ public class RemoteWhiteBoard extends UnicastRemoteObject implements IRemoteWhit
     private List<DrawCommand> cmdHistory ;
     private WhiteBoardFrame managerFrame ;
     private Set<String> pendingUserList ;
+    private final Set<String> approvedUsers = ConcurrentHashMap.newKeySet() ;
+    private boolean managerRegistered = false ;
 
     public RemoteWhiteBoard() throws RemoteException {
         super();
@@ -54,7 +54,10 @@ public class RemoteWhiteBoard extends UnicastRemoteObject implements IRemoteWhit
             return false ; 
         } // catch
 
-        if( !isApproved.get() ) {
+        if( isApproved.get() ) {
+            approvedUsers.add(username) ;
+        } // if
+        else {
             pendingUserList.remove(username) ;
         } // if
 
@@ -101,6 +104,12 @@ public class RemoteWhiteBoard extends UnicastRemoteObject implements IRemoteWhit
     
     @Override
     public void registerClient( String username, IClientService clientService ) throws RemoteException {
+        // The first registration is the manager; everyone else needs approval first.
+        synchronized( this ) {
+            if( managerRegistered && !approvedUsers.remove(username) )
+                throw new RemoteException( "Join request for '" + username + "' was not approved." ) ;
+            managerRegistered = true ;
+        } // synchronized
         clients.put(username, clientService ) ;
         pendingUserList.remove(username) ;
         // Send current board state to the newly joined client

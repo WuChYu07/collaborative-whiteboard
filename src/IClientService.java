@@ -1,8 +1,6 @@
 /*
  * Defines the client-side RMI callback interface used by the server to push board, user list and chat updates to each client.
  *
- * Author: ChengYuan Wu
- * Student ID: 1733129
  */
 import java.rmi.Remote ;
 import java.rmi.RemoteException ;

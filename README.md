@@ -1,6 +1,6 @@
 # Collaborative Whiteboard — Java RMI
 
-Assignment for COMP90015 Distributed Systems, University of Melbourne.
+A university distributed systems project.
 
 A real-time multi-user whiteboard: one manager hosts a session, other users
 join remotely, and everyone sees drawing actions and chat messages appear

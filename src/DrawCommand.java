@@ -1,8 +1,6 @@
 /*
  * Serializable data object that represents a single drawing or text action exchanged between the server and clients.
  *
- * Author: ChengYuan Wu
- * Student ID: 1733129
  */
 import java.io.Serializable;
 import java.awt.Color;

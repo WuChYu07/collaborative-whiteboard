@@ -1,8 +1,6 @@
 /*
  * Swing canvas panel that renders the shared whiteboard, captures the user's drawing input and broadcasts each action to the server.
  *
- * Author: ChengYuan Wu
- * Student ID: 1733129
  */
 import javax.swing.JPanel ;
 import java.awt.* ;

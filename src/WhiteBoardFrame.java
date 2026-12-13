@@ -1,8 +1,6 @@
 /*
  * Main application window that assembles the whiteboard GUI (canvas, toolbars, color palette, user list, chat area and manager-only file menu).
  *
- * Author: ChengYuan Wu
- * Student ID: 1733129
  */
 import javax.swing.* ;
 import java.awt.* ;

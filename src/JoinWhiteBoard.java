@@ -1,8 +1,6 @@
 /*
  * Client entry point that looks up the remote whiteboard service, requests to join the session and launches the client GUI once approved.
  *
- * Author: ChengYuan Wu
- * Student ID: 1733129
  */
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;

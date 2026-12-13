@@ -1,8 +1,6 @@
 /*
  * Defines the server-side RMI interface that exposes whiteboard session, drawing and chat operations to remote clients.
  *
- * Author: ChengYuan Wu
- * Student ID: 1733129
  */
 import java.rmi.Remote ;
 import java.rmi.RemoteException ;

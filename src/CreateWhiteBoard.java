@@ -1,15 +1,13 @@
 /*
  * Manager entry point that starts the RMI registry, creates a new shared whiteboard session and launches the manager GUI.
  *
- * Author: ChengYuan Wu
- * Student ID: 1733129
  */
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 public class CreateWhiteBoard {
     public static void main(String[] args) {
         if( args.length != 3 ) {
-            System.out.println("Usage: java CreateWhiteBoard <server_ip> <service_name> <manager_username>") ;
+            System.out.println("Usage: java CreateWhiteBoard <server_ip> <rmi_port> <manager_username>") ;
             System.exit(1) ;
         } // if
 

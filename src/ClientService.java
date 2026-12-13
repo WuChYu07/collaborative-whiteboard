@@ -1,8 +1,6 @@
 /*
  * Client-side RMI callback object that receives server events and dispatches the corresponding GUI updates on the Swing thread.
  *
- * Author: ChengYuan Wu
- * Student ID: 1733129
  */
 import java.rmi.RemoteException ;
 import java.rmi.server.UnicastRemoteObject ;
