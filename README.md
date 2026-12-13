@@ -42,8 +42,3 @@ across clients who can join, get kicked, or drop out at any time.
   Usage: `java CreateWhiteBoard <server_ip> <rmi_port> <manager_username>`
 - **`JoinWhiteBoard`** — client side. Looks up the remote whiteboard and
   requests to join under a chosen username.
-
-## Full report
-
-See `docs/Report.pdf` for the full write-up: RMI design decisions, session
-management, and testing approach.
