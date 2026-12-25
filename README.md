@@ -42,3 +42,13 @@ across clients who can join, get kicked, or drop out at any time.
   Usage: `java CreateWhiteBoard <server_ip> <rmi_port> <manager_username>`
 - **`JoinWhiteBoard`** — client side. Looks up the remote whiteboard and
   requests to join under a chosen username.
+
+## Run
+
+```bash
+javac -d out src/*.java
+java -cp out CreateWhiteBoard localhost 1099 alice   # manager
+java -cp out JoinWhiteBoard localhost 1099 bob       # in a second terminal
+```
+
+The manager approves each join request. The RMI registry is started by `CreateWhiteBoard`.
