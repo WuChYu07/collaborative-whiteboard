@@ -139,7 +139,7 @@ public class WhiteBoardPanel extends JPanel implements MouseListener, MouseMotio
 
     public void addShape(DrawCommand cmd) { 
         // Add a new shape to the canvas and repaint.
-        // Whenever a new operation is perfromed by the user, we need to add it to the local canvas and also broadcast to server.
+        // Used both for the user's own drawing and for commands pushed by the server.
         shapes.add(cmd) ; 
         repaint() ; 
     }
@@ -162,6 +162,9 @@ public class WhiteBoardPanel extends JPanel implements MouseListener, MouseMotio
             isDragging = true ; 
             endX = startX ; 
             endY = startY ; 
+            // Start the preview at the click point, not where the last drag ended
+            dragX = startX ; 
+            dragY = startY ; 
         } // else
     }
 
@@ -173,7 +176,7 @@ public class WhiteBoardPanel extends JPanel implements MouseListener, MouseMotio
         if (currentTool == DrawCommand.ShapeType.FREEHAND || currentTool == DrawCommand.ShapeType.ERASER) {
             float currentStrokeSize = (currentTool == DrawCommand.ShapeType.ERASER) ? eraserSize : strokeSize ;
             DrawCommand cmd = new DrawCommand(currentTool, startX, startY, endX, endY, currentColor, currentStrokeSize) ;
-            // paint on the borad
+            // paint on the board
             addShape(cmd) ; 
 
             // broadcast the command to everyone else through server
@@ -194,7 +197,7 @@ public class WhiteBoardPanel extends JPanel implements MouseListener, MouseMotio
         endX = e.getX() ; 
         endY = e.getY() ;
 
-        //
+        // Shapes are sent once, when the drag ends
         if ( currentTool != DrawCommand.ShapeType.FREEHAND 
             && currentTool != DrawCommand.ShapeType.ERASER 
             && currentTool != DrawCommand.ShapeType.TEXT ) {
@@ -224,8 +227,8 @@ public class WhiteBoardPanel extends JPanel implements MouseListener, MouseMotio
 
     public void loadHistory( List<DrawCommand> history ) {
         if ( history != null && !history.isEmpty() ) { 
-            shapes.clear() ;
-            shapes.addAll(history) ; 
+            // Put the history in front: commands pushed while we were joining are already in the list
+            shapes.addAll(0, history) ; 
             repaint()  ;
         } // if
 
@@ -239,11 +242,13 @@ public class WhiteBoardPanel extends JPanel implements MouseListener, MouseMotio
         this.currentColor = currentColor ; 
     }
 
-    public void setStrokeSize(float strokeSize) {
-        this.strokeSize = strokeSize ;
+    // The pen and the eraser keep their own size
+    public float getCurrentSize() {
+        return currentTool == DrawCommand.ShapeType.ERASER ? eraserSize : strokeSize ;
     }
 
-    public void setEraserSize(float eraserSize) {
-        this.eraserSize = eraserSize ;
+    public void setCurrentSize(float size) {
+        if ( currentTool == DrawCommand.ShapeType.ERASER ) eraserSize = size ;
+        else strokeSize = size ;
     }
 }

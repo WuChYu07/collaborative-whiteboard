@@ -75,23 +75,22 @@ public class WhiteBoardFrame extends JFrame {
             "Eraser" 
         } ;
 
+        JSlider sizeSlider = new JSlider(2, 50, (int) canvas.getCurrentSize()) ;
+
         for (int i = 0; i < tools.length; i++) {
             final DrawCommand.ShapeType tool = tools[i] ;
             JButton button = new JButton( toolNames[i] ) ;
-            button.addActionListener(e -> canvas.setCurrentTool(tool)) ;
+            button.addActionListener(e -> {
+                canvas.setCurrentTool(tool) ;
+                sizeSlider.setValue((int) canvas.getCurrentSize()) ;
+            }) ;
             toolBar.add(button) ;
         } // for
 
-        JSlider sizeSlider = new JSlider(2, 50, 20) ;
         sizeSlider.setPreferredSize(new Dimension(100, 40)) ;
         sizeSlider.setToolTipText("Adjust Stroke/Eraser Size") ;
 
-        sizeSlider.addChangeListener(e -> {
-            int size = sizeSlider.getValue() ;
-
-            canvas.setEraserSize((float) size) ;
-            canvas.setStrokeSize((float) size ) ; 
-        }) ;
+        sizeSlider.addChangeListener(e -> canvas.setCurrentSize((float) sizeSlider.getValue())) ;
 
         toolBar.addSeparator() ; 
         toolBar.add(new JLabel(" Size: ")) ;
@@ -279,7 +278,7 @@ public class WhiteBoardFrame extends JFrame {
 
     private void saveFile(IRemoteWhiteBoard server, boolean isSaveAs) {
         if ( isSaveAs || currentFilePath == null ) {
-            // opeen a file chooser dialog to select save location
+            // Save As, or never saved before: open a file chooser to select the location
             JFileChooser chooser = new JFileChooser() ;
             if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) { 
                 currentFilePath = chooser.getSelectedFile().getAbsolutePath() ; 
@@ -288,7 +287,6 @@ public class WhiteBoardFrame extends JFrame {
         } // if
 
         new Thread(() -> {
-            // Not saveAS, but currentFilePath is null, meaning user has never saved before, we also need to open file chooser
             try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(currentFilePath))) {
                 out.writeObject(server.getBoardState()) ; 
                 SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(this, "File saved successfully!")) ;

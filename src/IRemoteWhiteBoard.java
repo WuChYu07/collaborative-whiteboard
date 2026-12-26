@@ -22,19 +22,19 @@ public interface IRemoteWhiteBoard extends Remote {
     // Server send the current whiteboard state (history of draw commands) to the client
     List<DrawCommand> getBoardState() throws RemoteException ;
 
-    // Manager clear the whiteboard, server will clear the history and notify all clients to clear their board
+    // Manager close the session, server will tell every client to exit and clear the client list and history
     void terminateBoard() throws RemoteException ;
 
     // Manager create a new whiteboard, server will clear the history and notify all clients to clear their board
     void newWhiteBoard() throws RemoteException ;
 
-    // Server load a whiteboard state from history, this can be used for loading saved whiteboard or undo/redo functionality
+    // Server load a whiteboard state from history, this is used for opening a saved whiteboard
     void loadWhiteBoard( List<DrawCommand> history ) throws RemoteException ;
     
     // Server broadcast a new draw command to all clients, this will be called by clients when they perform a drawing action
     void broadcastDrawCMD(DrawCommand command) throws RemoteException ;
 
-    // Server broadcast a chat message to all clients, this will be called by clients when they send a chat message
+    // Server send the current user list to all clients
     void updateUserList() throws RemoteException ;
 
     // Server broadcast a chat message to all clients, this will be called by clients when they send a chat message

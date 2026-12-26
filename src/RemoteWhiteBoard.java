@@ -50,16 +50,14 @@ public class RemoteWhiteBoard extends UnicastRemoteObject implements IRemoteWhit
         } // try 
         catch ( Exception e ) {
             System.out.println( "Error showing join request dialog: " + e.getMessage() ) ;
-            pendingUserList.remove(username) ;
             return false ; 
         } // catch
-
-        if( isApproved.get() ) {
-            approvedUsers.add(username) ;
-        } // if
-        else {
+        finally {
+            // Only pending while the dialog is open, so a user who was approved but lost the connection can ask again
             pendingUserList.remove(username) ;
-        } // if
+        } // finally
+
+        if( isApproved.get() ) approvedUsers.add(username) ;
 
         return isApproved.get() ;
     }
@@ -86,7 +84,7 @@ public class RemoteWhiteBoard extends UnicastRemoteObject implements IRemoteWhit
     @Override
     public void terminateBoard() throws RemoteException {
         // Notify all clients about the termination and clear the clients and history on server side
-        System.out.print("The manager is closing white board, notifying all client") ;
+        System.out.println("The manager is closing the whiteboard, notifying all clients.") ;
 
         for( Map.Entry<String, IClientService> entry : clients.entrySet() ) {
             IClientService clientService = entry.getValue() ;
@@ -111,8 +109,7 @@ public class RemoteWhiteBoard extends UnicastRemoteObject implements IRemoteWhit
             managerRegistered = true ;
         } // synchronized
         clients.put(username, clientService ) ;
-        pendingUserList.remove(username) ;
-        // Send current board state to the newly joined client
+        // Send the new user list to everyone; the new client gets the board itself with getBoardState()
         updateUserList() ;
     }
 

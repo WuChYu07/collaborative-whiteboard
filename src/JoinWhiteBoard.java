@@ -49,7 +49,7 @@ public class JoinWhiteBoard {
                 clientFrame.getCanvas().loadHistory(history) ;
             } // if
             else {
-                System.out.println("Join request denied by the manager. Exiting...") ;
+                System.out.println("Join request refused: the manager declined it, or the username is already in use. Exiting...") ;
                 System.exit(0) ;
             } // else
         } // try 

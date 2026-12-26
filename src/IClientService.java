@@ -12,7 +12,7 @@ public interface IClientService extends Remote {
     // Server notify client to update the user list on client GUI
     void updateUserList(String[] users) throws RemoteException ;
 
-    /// receive chat message from server and display on client GUI
+    // receive chat message from server and display on client GUI
     void receiveChatMessage(String username, String message) throws RemoteException ;
 
     // Server notify client that they have been disconnected and shut down the client application

@@ -9,7 +9,7 @@ public class DrawCommand implements Serializable {
     private static final long serialVersionUID = 1L ;
     private float strokeSize ;
 
-    // 定義畫筆動作或圖形類型
+    // The kind of shape or pen action
     public enum ShapeType {
         LINE, CIRCLE, RECTANGLE, TRIANGLE, FREEHAND, TEXT, ERASER
     }
